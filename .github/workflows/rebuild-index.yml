@@ -9,7 +9,12 @@ name: Rebuild index
 # Thin passthrough to the versioned action — nothing to configure here.
 
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      full_rebuild:
+        description: "Re-download and re-verify every package (skip reusing the published index)."
+        type: boolean
+        default: false
   repository_dispatch:
     types: [rebuild-index]
   schedule:
@@ -25,3 +30,4 @@ jobs:
     with:
       # Unset means GitHub-hosted; see "Runners and the Nix cache" in the README.
       runner: ${{ vars.RELEASE_RUNNER }}
+      full_rebuild: ${{ inputs.full_rebuild == true }}
